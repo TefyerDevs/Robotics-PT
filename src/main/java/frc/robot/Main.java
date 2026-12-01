@@ -6,29 +6,42 @@ import java.util.Objects;
 public class Main {
 
     public static void main(String... args) {
-        //student();
-        employeePortal();
+
+        Vehicle car = new Car();
+        Vehicle bike = new Bike();
 
 
+        car.start();
+        bike.start();
+
+        // INCREDIBLE UNSAFE CASTING. NO CHECKS. THIS IS BAD PRACTICE.
+        // DO NOT DO THIS IN REAL LIFE FOR THE LOVE OF GOD.
+        ((Car)car).honk();
+        ((Bike)bike).ringBell();
+
+
+        // you can do ^^^^^^ in a lot of ways.
+        // a good idea of doing the String Prints is having a handler for the text printing.
+        /*
+        *  IN THE INTERFACE (Vehicle):
+        *
+        *  String getName();
+        *
+        *  void printVehicleAction(String action) {
+        *    System.out.println(getName(); + ": " + action);
+        *  }
+        *
+        *   IN EACH SEPERATE CLASS (Car, Bike):
+        *
+        * String getName() {
+        *      return "Car" / "Bike";
+        * }
+        *
+        *  void honk/ringBell() {
+        *       printVehicleAction("Beep Beep!" / "Ring ring!");
+        *  }
+        * */
     }
 
-    private static void employeePortal() {
-        Employee employee = new Employee( 12345, 75000);
-        employee.log("Employee logged in.");
-        employee.log("Employee performed an action.");
-        employee.sendLog();
-    }
-
-    private static void student() {
-        Student[] students = new Student[]{
-                new Student("Alice", 20, 88,92,95),
-                new Student("Bob", 22, 76,81),
-                new Student("Charlie", 19, 90,85,89,94)
-        };
-
-        for(Student student : students) {
-            System.out.println(student);
-        }
-    }
 
 }
